@@ -1,0 +1,11 @@
+/* Theme families — each page links only the families it uses.
+   These live in the ui layer, below utilities, so a utility family such as
+   `font-reading` still wins when both classes are present. */
+
+.font-pixel       { font-family: "Pixelify Sans", var(--font-code); }
+.font-terminal    { font-family: "VT323", var(--font-code); }
+.font-hand        { font-family: "Caveat", cursive; }
+.font-note        { font-family: "Kalam", cursive; }
+.font-gothic      { font-family: "Grenze Gotisch", var(--font-reading); }
+.font-calligraphy { font-family: "Great Vibes", cursive; }
+.font-display     { font-family: "Bungee", var(--font-ui); }

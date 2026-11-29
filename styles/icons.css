@@ -1,0 +1,94 @@
+/* Material Symbols Outlined — glyphs are generated before the label.
+   Every `icon-*` class maps directly to a Material Symbols name. */
+
+:where([class^="icon-"], [class*=" icon-"])::before {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1.25em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: -0.125em;
+}
+
+/* labelled icons get a small gap; icon-only controls stay centered */
+:where([class^="icon-"], [class*=" icon-"]):not(:empty)::before {
+  margin-inline-end: 0.35em;
+}
+
+/* hover/focus label for icon-only controls */
+:where([data-label]) {
+  position: relative;
+}
+
+:where([data-label])::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 0.4em);
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  padding: 0.3em 0.55em;
+  border-radius: 0.35em;
+  background-color: var(--color-neutral-9);
+  color: var(--color-neutral-1);
+  font-family: var(--font-ui);
+  font-size: var(--font-1);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+:where([data-label][data-label-side="right"])::after {
+  top: 50%;
+  left: calc(100% + 0.5em);
+  transform: translateY(-50%);
+}
+
+:where([data-label]):hover::after,
+:where([data-label]):focus-visible::after {
+  opacity: 1;
+}
+
+/* glyph map */
+.icon-add::before            { content: "add"; }
+.icon-chat::before           { content: "chat"; }
+.icon-chevron_right::before  { content: "chevron_right"; }
+.icon-computer::before       { content: "computer"; }
+.icon-content_cut::before    { content: "content_cut"; }
+.icon-dashboard::before      { content: "dashboard"; }
+.icon-description::before    { content: "description"; }
+.icon-group::before          { content: "group"; }
+.icon-groups::before         { content: "groups"; }
+.icon-home::before           { content: "home"; }
+.icon-landscape::before      { content: "landscape"; }
+.icon-lock::before           { content: "lock"; }
+.icon-lock_open::before      { content: "lock_open"; }
+.icon-mail::before           { content: "mail"; }
+.icon-notifications::before  { content: "notifications"; }
+.icon-person::before         { content: "person"; }
+.icon-person_add::before     { content: "person_add"; }
+.icon-phone::before          { content: "phone"; }
+.icon-restart_alt::before    { content: "restart_alt"; }
+.icon-school::before         { content: "school"; }
+.icon-search::before         { content: "search"; }
+.icon-settings::before       { content: "settings"; }
+.icon-share::before          { content: "share"; }
+.icon-sports_esports::before { content: "sports_esports"; }
+.icon-support_agent::before  { content: "support_agent"; }
+.icon-task_alt::before       { content: "task_alt"; }
+.icon-upload::before         { content: "upload"; }
