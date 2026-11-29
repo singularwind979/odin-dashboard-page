@@ -22,7 +22,7 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 ## Body — domains
 
 - One bullet per domain touched, formatted `- domain: change`.
-- Domains: `project` (cross-cutting), `root` (index.html, README, package configs, `.nojekyll`), `styles`, `assets`, `src`, `dist`.
+- Domains: `project` (cross-cutting), `index` (index.html), `root` (README, package configs, `.nojekyll`), `styles`, `assets`, `src`, `dist`.
 - A domain is never a project name.
 - Multiple domains in one commit are fine: list each as its own bullet.
 
