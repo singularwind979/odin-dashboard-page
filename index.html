@@ -23,6 +23,11 @@
   <meta property="og:title"       content="Admin Dashboard">
   <meta property="og:description" content="Responsive admin dashboard layout built for The Odin Project.">
 
+  <!-- Google Fonts: display type and Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
   <!-- CSS and JS entry points -->
   <link rel="stylesheet" href="styles/entry.css">
   <style>
@@ -53,43 +58,41 @@
 
 <body class="grid g-4 p-4">
   <header class="gridarea-header grid items-cross-center g-4 p-3 b-1 r-3 sh-3 bg-sky-1 b-sky-3">
-    <div class="gridarea-brand icon-logo font-2 font-bold text-case-upper font-sky-9">Admin Dashboard</div>
-    <div class="gridarea-middle flex items-cross-center cells-main-spaced g-4">
-      <nav class="flexweight-0">
-        <ul class="flex flex-single-line items-cross-center g-2 font-2 font-sky-8">
-          <li><a class="icon-plus flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">New</a></li>
-          <li><a class="icon-upload flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Upload</a></li>
-          <li><a class="icon-share flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Share</a></li>
-        </ul>
-      </nav>
-      <div class="flex items-cross-center g-2">
-        <label class="icon-search font-2 font-neutral-6" for="search">Search</label>
-        <input type="search" id="search" name="search" class="size-x-8 p-1 r-2 font-2 b-sky-3">
+    <div class="gridarea-brand icon-dashboard font-display font-2 text-case-upper font-sky-9">Admin Dashboard</div>
+    <div class="gridarea-middle flex items-cross-center cells-main-end">
+      <div class="flex flexweight-1 items-cross-center g-2">
+        <label class="icon-search flexweight-0 font-2 font-neutral-6" for="search" data-label="Search"></label>
+        <input type="search" id="search" name="search" class="flexweight-1 size-x-8 p-1 r-2 font-2 b-sky-3" placeholder="Search" aria-label="Search">
       </div>
     </div>
     <div class="gridarea-icons flex items-cross-center cells-main-end g-2 min-size-x-6">
-      <button id="bell-btn" class="icon-bell fixed-size-3 r-circle b-1 b-amber-4 font-amber-8" type="button"></button>
-      <button id="avatar-btn" class="icon-user fixed-size-3 r-circle b-1 b-violet-4 font-violet-8" type="button"></button>
+      <button id="bell-btn" class="icon-notifications flex items-cross-center cells-main-center fixed-size-3 r-circle b-1 b-amber-4 font-amber-8" type="button" aria-label="Notifications" data-label="Notifications"></button>
+      <button id="avatar-btn" class="icon-person flex items-cross-center cells-main-center fixed-size-3 r-circle b-1 b-violet-4 font-violet-8" type="button" aria-label="Account" data-label="Account"></button>
     </div>
   </header>
 
   <aside class="gridarea-left flex flex-col g-5 p-4 b-1 r-3 sh-3 bg-pink-1 b-pink-3">
-    <h2 class="title flex cells-main-center font-3 font-bold font-pink-9">Menu</h2>
+    <h2 class="title flex cells-main-center font-display font-3 font-pink-9">Menu</h2>
     <nav>
       <ul class="flex flex-col g-2 font-2 font-pink-8">
-        <li><a class="icon-home flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Home</a></li>
-        <li><a class="icon-message flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Messages</a></li>
-        <li><a class="icon-task flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Tasks</a></li>
-        <li><a class="icon-community flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Communities</a></li>
-        <li><a class="icon-setting flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Settings</a></li>
-        <li><a class="icon-support flex items-cross-center g-3 p-x-2 p-y-1 r-2" href="#">Supports</a></li>
+        <li><a class="icon-home flex items-cross-center cells-main-center p-x-2 p-y-1 r-2" href="#" aria-label="Home" data-label="Home" data-label-side="right"></a></li>
+        <li><a class="icon-chat flex items-cross-center cells-main-center p-x-2 p-y-1 r-2" href="#" aria-label="Messages" data-label="Messages" data-label-side="right"></a></li>
+        <li><a class="icon-task_alt flex items-cross-center cells-main-center p-x-2 p-y-1 r-2" href="#" aria-label="Tasks" data-label="Tasks" data-label-side="right"></a></li>
+        <li><a class="icon-groups flex items-cross-center cells-main-center p-x-2 p-y-1 r-2" href="#" aria-label="Communities" data-label="Communities" data-label-side="right"></a></li>
+        <li><a class="icon-settings flex items-cross-center cells-main-center p-x-2 p-y-1 r-2" href="#" aria-label="Settings" data-label="Settings" data-label-side="right"></a></li>
+        <li><a class="icon-support_agent flex items-cross-center cells-main-center p-x-2 p-y-1 r-2" href="#" aria-label="Supports" data-label="Supports" data-label-side="right"></a></li>
       </ul>
     </nav>
   </aside>
 
   <main class="gridarea-main flex flex-col g-4">
     <section id="projects" class="flex flexweight-1 flex-col g-4 p-3 b-1 r-3 sh-3 bg-violet-1 b-violet-3">
-      <h2 class="flex cells-main-center font-4 font-bold font-violet-9">Projects</h2>
+      <h2 class="flex cells-main-center font-display font-4 font-violet-9">Projects</h2>
+      <nav class="flex items-cross-center cells-main-end g-2 font-violet-8">
+        <a class="icon-add flex items-cross-center p-x-2 p-y-1 r-2" href="#" aria-label="New" data-label="New"></a>
+        <a class="icon-upload flex items-cross-center p-x-2 p-y-1 r-2" href="#" aria-label="Upload" data-label="Upload"></a>
+        <a class="icon-share flex items-cross-center p-x-2 p-y-1 r-2" href="#" aria-label="Share" data-label="Share"></a>
+      </nav>
       <div class="grid grid-cols-3 g-4">
         <div class="p-3 b-1 r-2 sh-1 font-1 bg-white b-violet-3 font-neutral-7">
           <h3 class="font-2 font-bold font-violet-9">A project title</h3>
@@ -145,7 +148,7 @@
 
   <aside class="gridarea-right flex flex-col cells-main-spaced g-4">
     <section id="announcements" class="flex flex-col g-4 p-3 b-1 r-3 sh-3 bg-amber-1 b-amber-3">
-      <h2 class="flex cells-main-center font-3 font-bold font-amber-9">Announcements</h2>
+      <h2 class="flex cells-main-center font-display font-3 font-amber-9">Announcements</h2>
       <div class="flex flex-multi-line cells-main-center g-4">
         <div class="flexweight-1 min-size-x-5 max-size-x-6 p-2 b-1 r-2 sh-1 font-1 bg-white b-amber-3 font-neutral-7">
           <h3 class="font-1 font-bold font-amber-9">An announcement title</h3>
@@ -159,7 +162,7 @@
     </section>
 
     <section id="trendings" class="flex flex-col g-4 p-3 b-1 r-3 sh-3 bg-emerald-1 b-emerald-3">
-      <h2 class="flex cells-main-center font-3 font-bold font-emerald-9">Trendings</h2>
+      <h2 class="flex cells-main-center font-display font-3 font-emerald-9">Trendings</h2>
       <div class="flex flex-multi-line cells-main-center g-4">
         <div class="flexweight-1 min-size-x-5 max-size-x-6 p-2 b-1 r-2 sh-1 font-1 bg-white b-emerald-3 font-neutral-7">
           <h3 class="font-1 font-bold font-emerald-9">A trending title</h3>
