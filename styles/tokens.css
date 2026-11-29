@@ -257,6 +257,8 @@
   --font-4: var(--scale-6);   /* 32px → 48px */
   --font-5: var(--scale-7);   /* 48px → 72px */
   --font-6: var(--scale-8);   /* 64px → 96px */
+  --font-7: var(--scale-9);   /* 96px → 144px */
+  --font-8: var(--scale-10);  /* 128px → 192px */
 
   /* Leading & tracking — one of each per font step. Both are functions of size
      rather than independent knobs: small text opens up, large text tightens.
@@ -268,6 +270,8 @@
   --leading-4: 1.2;      --tracking-4: -0.015em;
   --leading-5: 1.1;      --tracking-5: -0.02em;
   --leading-6: 1.05;     --tracking-6: -0.025em;
+  --leading-7: 1;        --tracking-7: -0.03em;
+  --leading-8: 0.95;     --tracking-8: -0.035em;
 
   --size-1: var(--scale-5);   /* 24px → 36px */
   --size-2: var(--scale-6);   /* 32px → 48px */
