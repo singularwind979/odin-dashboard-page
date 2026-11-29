@@ -1,5 +1,8 @@
 /* Elements — default styles for bare elements of the CSS framework:
-   body, box model, media, form controls, text, headings, prose, tables, lists, links */
+  body, box model,
+  media, form controls,
+  text, headings, prose,
+  tables, lists, links */
 
 /* page canvas:
   dvh height for mobile;
@@ -73,9 +76,105 @@ ul[class], ol[class] {
 }
 
 /* links:
-  bare links keep UA color + underline;
+  bare links take the action hue + underline;
   classing a link opts out */
 a[class] {
   color: inherit;
   text-decoration: none;
+}
+
+/* Element states — the default visual conditions of bare elements:
+  focus is keyboard nav, 
+  hover is mouse nav, 
+  active fires for both;
+  :where() keeps type selectors at zero specificity;
+  :not([class]) on anchors preserves the opt-out above.
+
+  abbreviations: 
+  lv link+visited,
+  e enabled,
+  f focus-visible,
+  ha hover+active,
+  or optional+required,
+  vi user-valid+user-invalid, 
+  d disabled */
+
+/* a, nav-link, lv+f+ha */
+:where(a:not([class])):link {
+  color: var(--font-sky);
+}
+:where(a:not([class])):visited {
+  color: var(--font-violet);
+}
+
+:where(a:not([class])):focus-visible {
+  outline: var(--line-2) solid var(--color-sky-6);
+  outline-offset: var(--line-1);
+}
+
+:where(a:not([class])):hover {
+  color: var(--color-sky-9);
+  text-decoration-thickness: var(--line-2);
+}
+:where(a:not([class])):active {
+  color: var(--color-sky-9);
+  text-decoration-thickness: var(--line-2);
+  opacity: var(--op-1);
+}
+
+/* button, action-trigger, e+f+e(ha)+d */
+:where(button):enabled {
+  cursor: pointer;
+}
+
+:where(button):focus-visible {
+  outline: var(--line-2) solid var(--color-sky-6);
+  outline-offset: var(--line-2);
+}
+
+:where(button):enabled:hover {
+  background-color: var(--color-neutral-3);
+}
+:where(button):enabled:active {
+  background-color: var(--color-neutral-4);
+}
+
+:where(button):disabled {
+  cursor: not-allowed;
+  opacity: var(--op-2);
+}
+
+/* input, data-entry, e+f+e(ha+or+vi)+d */
+:where(input):enabled {
+  accent-color: var(--color-sky-6);
+}
+
+:where(input):focus-visible {
+  outline: var(--line-2) solid var(--color-sky-6);
+  outline-offset: var(--line-1);
+}
+
+:where(input):enabled:hover {
+  background-color: var(--color-neutral-3);
+}
+:where(input):enabled:active {
+  background-color: var(--color-neutral-4);
+}
+
+:where(input):enabled:optional {
+  border: var(--line-1) solid var(--color-neutral-5);
+}
+:where(input):enabled:required {
+  border: var(--line-1) solid var(--color-amber-7);
+}
+:where(input):enabled:user-valid {
+  border-color: var(--color-emerald-6);
+}
+:where(input):enabled:user-invalid {
+  border-color: var(--color-rose-6);
+}
+
+:where(input):disabled {
+  cursor: not-allowed;
+  opacity: var(--op-2);
 }
