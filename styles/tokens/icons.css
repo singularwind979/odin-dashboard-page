@@ -1,0 +1,10 @@
+/* Tokens — icons */
+
+:root {
+  --icon-family: "Material Symbols Outlined";
+  --icon-size: 1.25em;
+  --icon-fill: 0;
+  --icon-weight: 400;
+  --icon-grade: 0;
+  --icon-optical-size: 24;
+}

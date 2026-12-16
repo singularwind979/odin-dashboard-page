@@ -1,0 +1,30 @@
+/* Elements — base: universal reset and page canvas */
+
+/* Zero-specificity baseline: every element rule is wrapped in :where(),
+   so class-based styles always outrank these defaults. Source order alone
+   decides between element rules. */
+
+/* box model — all elements and their generated parts:
+  border-box;
+  no UA spacing;
+  zero-width solid border base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-style: solid;
+  border-width: 0;
+}
+
+/* page canvas:
+  dvh height for mobile;
+  readable leading;
+  UI font;
+  semantic colors */
+:where(body) {
+  min-height: 100dvh;
+  line-height: 1.5;
+  font-family: var(--font-sans);
+  background-color: var(--bg-neutral);
+  color: var(--font-neutral);
+}

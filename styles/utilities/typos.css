@@ -1,0 +1,37 @@
+/* Utilities — typography */
+
+/* size — each step carries its own leading and tracking, so one class sets the
+   whole type style instead of three that must agree. Leading and tracking have
+   no standalone utilities: a value without a size to hang it on isn't a type
+   decision, so picking a step is the only way to reach them */
+.font-1 { font-size: var(--font-1); line-height: var(--leading-1); letter-spacing: var(--tracking-1); }
+.font-2 { font-size: var(--font-2); line-height: var(--leading-2); letter-spacing: var(--tracking-2); }
+.font-3 { font-size: var(--font-3); line-height: var(--leading-3); letter-spacing: var(--tracking-3); }
+.font-4 { font-size: var(--font-4); line-height: var(--leading-4); letter-spacing: var(--tracking-4); }
+.font-5 { font-size: var(--font-5); line-height: var(--leading-5); letter-spacing: var(--tracking-5); }
+.font-6 { font-size: var(--font-6); line-height: var(--leading-6); letter-spacing: var(--tracking-6); }
+.font-7 { font-size: var(--font-7); line-height: var(--leading-7); letter-spacing: var(--tracking-7); }
+.font-8 { font-size: var(--font-8); line-height: var(--leading-8); letter-spacing: var(--tracking-8); }
+
+/* style */
+.font-italic { font-style: var(--font-italic); }
+.font-light { font-weight: var(--font-light); }
+.font-bold { font-weight: var(--font-bold); }
+
+/* align — bare, unlike case and line: it is typed often enough that the extra
+   segment costs more than it explains, and no other property values collide */
+.text-start { text-align: start; }
+.text-end { text-align: end; }
+.text-center { text-align: center; }
+
+/* case */
+.text-case-upper { text-transform: uppercase; }
+.text-case-lower { text-transform: lowercase; }
+.text-case-title { text-transform: capitalize; }
+.text-case-normal { text-transform: none; }
+
+/* line — decoration drawn under or through the text. This is the way back from
+   the elements layer stripping every classed anchor, since the utilities layer wins */
+.text-line-none { text-decoration-line: none; }
+.text-line-under { text-decoration-line: underline; }
+.text-line-through { text-decoration-line: line-through; }

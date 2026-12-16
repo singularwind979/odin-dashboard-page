@@ -1,0 +1,25 @@
+/* Tokens — font families */
+
+:root {
+  /* Font family tokens — base families: serif (reading), sans (UI), mono (code).
+     Tailwind stacks, as reference defaults a page can override */
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Font family tokens — appearance slots, grouped under the base family each
+     one falls back to. A page links only the families it uses. Official family
+     names live only here and in page <link>s, never in a utility */
+  /* serif variations */
+  --font-gothic: "Grenze Gotisch", var(--font-serif);
+  --font-script: "Great Vibes", var(--font-serif);
+
+  /* sans variations */
+  --font-hand: "Caveat", var(--font-sans);
+  --font-pen: "Kalam", var(--font-sans);
+  --font-block: "Bungee", var(--font-sans);
+
+  /* mono variations */
+  --font-pixel: "Pixelify Sans", var(--font-mono);
+  --font-crt: "VT323", var(--font-mono);
+}

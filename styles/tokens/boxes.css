@@ -1,118 +1,6 @@
-/* Token */
+/* Tokens — boxes: spacing, sizing, borders, radii, shadows, fractions, opacity */
+
 :root {
-  /* Theme color tokens — levels 1..9 = Tailwind 100..900 */
-  /* neutral: one themeless grey */
-  --color-white: #fafafa;
-  --color-black: #0a0a0a;
-  --color-neutral-1: #f5f5f5;
-  --color-neutral-2: #e5e5e5;
-  --color-neutral-3: #d4d4d4;
-  --color-neutral-4: #a3a3a3;
-  --color-neutral-5: #737373;
-  --color-neutral-6: #525252;
-  --color-neutral-7: #404040;
-  --color-neutral-8: #262626;
-  --color-neutral-9: #171717;
-
-  /* Theme color tokens — warm: rose, amber */
-  --color-rose-1: #ffe4e6;
-  --color-rose-2: #fecdd3;
-  --color-rose-3: #fda4af;
-  --color-rose-4: #fb7185;
-  --color-rose-5: #f43f5e;
-  --color-rose-6: #e11d48;
-  --color-rose-7: #be123c;
-  --color-rose-8: #9f1239;
-  --color-rose-9: #881337;
-
-  --color-amber-1: #fef3c7;
-  --color-amber-2: #fde68a;
-  --color-amber-3: #fcd34d;
-  --color-amber-4: #fbbf24;
-  --color-amber-5: #f59e0b;
-  --color-amber-6: #d97706;
-  --color-amber-7: #b45309;
-  --color-amber-8: #92400e;
-  --color-amber-9: #78350f;
-
-  /* Theme color tokens — cold: emerald, sky */
-  --color-emerald-1: #d1fae5;
-  --color-emerald-2: #a7f3d0;
-  --color-emerald-3: #6ee7b7;
-  --color-emerald-4: #34d399;
-  --color-emerald-5: #10b981;
-  --color-emerald-6: #059669;
-  --color-emerald-7: #047857;
-  --color-emerald-8: #065f46;
-  --color-emerald-9: #064e3b;
-
-  --color-sky-1: #e0f2fe;
-  --color-sky-2: #bae6fd;
-  --color-sky-3: #7dd3fc;
-  --color-sky-4: #38bdf8;
-  --color-sky-5: #0ea5e9;
-  --color-sky-6: #0284c7;
-  --color-sky-7: #0369a1;
-  --color-sky-8: #075985;
-  --color-sky-9: #0c4a6e;
-
-  /* Theme color tokens — cool: violet, pink */
-  --color-violet-1: #ede9fe;
-  --color-violet-2: #ddd6fe;
-  --color-violet-3: #c4b5fd;
-  --color-violet-4: #a78bfa;
-  --color-violet-5: #8b5cf6;
-  --color-violet-6: #7c3aed;
-  --color-violet-7: #6d28d9;
-  --color-violet-8: #5b21b6;
-  --color-violet-9: #4c1d95;
-
-  --color-pink-1: #fce7f3;
-  --color-pink-2: #fbcfe8;
-  --color-pink-3: #f9a8d4;
-  --color-pink-4: #f472b6;
-  --color-pink-5: #ec4899;
-  --color-pink-6: #db2777;
-  --color-pink-7: #be185d;
-  --color-pink-8: #9d174d;
-  --color-pink-9: #831843;
-
-  /* Semantic color tokens — role defaults (bg→1, b→2, font→8); edit here to re-default */
-  --bg-neutral: var(--color-neutral-1);
-  --b-neutral: var(--color-neutral-2);
-  --font-neutral: var(--color-neutral-8);
-
-  --bg-rose: var(--color-rose-1);
-  --b-rose: var(--color-rose-2);
-  --font-rose: var(--color-rose-8);
-
-  --bg-amber: var(--color-amber-1);
-  --b-amber: var(--color-amber-2);
-  --font-amber: var(--color-amber-8);
-
-  --bg-emerald: var(--color-emerald-1);
-  --b-emerald: var(--color-emerald-2);
-  --font-emerald: var(--color-emerald-8);
-
-  --bg-sky: var(--color-sky-1);
-  --b-sky: var(--color-sky-2);
-  --font-sky: var(--color-sky-8);
-
-  --bg-violet: var(--color-violet-1);
-  --b-violet: var(--color-violet-2);
-  --font-violet: var(--color-violet-8);
-
-  --bg-pink: var(--color-pink-1);
-  --b-pink: var(--color-pink-2);
-  --font-pink: var(--color-pink-8);
-
-  /* Semantic black/white — themeless pair (bg + font only, no b) */
-  --bg-white: var(--color-white);
-  --bg-black: var(--color-black);
-
-  --font-white: var(--color-white);
-  --font-black: var(--color-black);
-
   /* Special value tokens — not on any ladder: --none is a zero valid wherever a
      length is asked for, --inf a length no layout will ever reach */
   --none: 0;
@@ -130,7 +18,7 @@
      scale owns 4px-upward fluid (scale's fluid 4/8/12 are the counterpart to unit's
      fixed 4/8/12 — one duality, two behaviors, not duplication).
 
-     Private to tokens.css: reach these only through the semantic families built on
+     Private to the tokens layer: reach these only through the semantic families built on
      unit (line / corner / cast / haze), never from a utility directly. */
   --unit-1: 1px;
   --unit-2: 2px;
@@ -224,7 +112,7 @@
      Relationship to --unit-*: unit's fixed 4/8/12 are the constant siblings of
      scale's fluid 4/8/12 — pick fixed or fluid by intent, don't duplicate.
 
-     Private to tokens.css: reach these only through the semantic families built on
+     Private to the tokens layer: reach these only through the semantic families built on
      scale (space / font / size), never from a utility directly. */
   --scale-1: clamp(0.25rem, 0.2083rem + 0.013vw, 0.375rem);           /* 4px → 6px */
   --scale-2: clamp(0.5rem, 0.4167rem + 0.026vw, 0.75rem);              /* 8px → 12px */
@@ -251,28 +139,6 @@
   --space-5: var(--scale-5);   /* 24px → 36px */
   --space-6: var(--scale-6);   /* 32px → 48px */
 
-  --font-1: var(--scale-3);   /* 12px → 15px */
-  --font-2: var(--scale-4);   /* 16px → 20px */
-  --font-3: var(--scale-5);   /* 24px → 36px */
-  --font-4: var(--scale-6);   /* 32px → 48px */
-  --font-5: var(--scale-7);   /* 48px → 72px */
-  --font-6: var(--scale-8);   /* 64px → 96px */
-  --font-7: var(--scale-9);   /* 96px → 144px */
-  --font-8: var(--scale-10);  /* 128px → 192px */
-
-  /* Leading & tracking — one of each per font step. Both are functions of size
-     rather than independent knobs: small text opens up, large text tightens.
-     Unitless and em respectively, so each rides its own step's fluid ramp and
-     needs no clamp of its own */
-  --leading-1: 1.6;      --tracking-1: 0.01em;
-  --leading-2: 1.5;      --tracking-2: 0;
-  --leading-3: 1.35;     --tracking-3: -0.01em;
-  --leading-4: 1.2;      --tracking-4: -0.015em;
-  --leading-5: 1.1;      --tracking-5: -0.02em;
-  --leading-6: 1.05;     --tracking-6: -0.025em;
-  --leading-7: 1;        --tracking-7: -0.03em;
-  --leading-8: 0.95;     --tracking-8: -0.035em;
-
   --size-1: var(--scale-5);   /* 24px → 36px */
   --size-2: var(--scale-6);   /* 32px → 48px */
   --size-3: var(--scale-7);   /* 48px → 72px */
@@ -283,16 +149,6 @@
   --size-8: var(--scale-12);  /* 256px → 384px */
   --size-9: var(--scale-13);  /* 384px → 576px */
   --size-10: var(--scale-14); /* 512px → 768px */
-
-  /* Font family tokens — Tailwind stacks (reading = serif, ui = sans, code = mono) */
-  --font-reading: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-ui: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-
-  /* Font weight & style tokens */
-  --font-light: 300;
-  --font-bold: 700;
-  --font-italic: italic;
 
   /* Shadow tokens — elevation, complete: one step carries offset, blur and shade
      together, because box-shadow is one property and every system ships elevation as

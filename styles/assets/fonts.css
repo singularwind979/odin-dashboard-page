@@ -1,0 +1,19 @@
+/* Assets — font family classes.
+  Family tokens live in tokens/fonts.css. */
+
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+
+/* serif variations */
+.font-gothic { font-family: var(--font-gothic); }
+.font-script { font-family: var(--font-script); }
+
+/* sans variations */
+.font-hand { font-family: var(--font-hand); }
+.font-pen { font-family: var(--font-pen); }
+.font-block { font-family: var(--font-block); }
+
+/* mono variations */
+.font-pixel { font-family: var(--font-pixel); }
+.font-crt { font-family: var(--font-crt); }

@@ -1,0 +1,123 @@
+body > (
+  header > (
+    div{Admin Dashboard} +
+    div > (
+      div > (
+        label[for=search] +
+        input:search#search[name=search placeholder=Search]
+      )
+    ) +
+    div > (
+      button:button#bell-btn +
+      button:button#avatar-btn
+    )
+  ) +
+  aside > (
+    h2{Menu} +
+    nav > (
+      ul > (
+        li > a[href="#"]{Home} +
+        li > a[href="#"]{Messages} +
+        li > a[href="#"]{Tasks} +
+        li > a[href="#"]{Communities} +
+        li > a[href="#"]{Settings} +
+        li > a[href="#"]{Supports}
+      )
+    )
+  ) +
+  main > (
+    section#projects > (
+      h2{Projects} +
+      nav > (
+        a[href="#"]{New} +
+        a[href="#"]{Upload} +
+        a[href="#"]{Share}
+      ) +
+      div > (
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        ) +
+        div > (
+          h3{A project title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet sunt iure nam nobis eum.}
+        )
+      )
+    )
+  ) +
+  aside > (
+    section#announcements > (
+      h2{Announcements} +
+      div > (
+        div > (
+          h3{An announcement title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet.}
+        ) +
+        div > (
+          h3{An announcement title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet.}
+        )
+      )
+    ) +
+    section#trendings > (
+      h2{Trendings} +
+      div > (
+        div > (
+          h3{A trending title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet.}
+        ) +
+        div > (
+          h3{A trending title} +
+          p{Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem perferendis perspiciatis laborum eveniet.}
+        )
+      )
+    )
+  ) +
+  footer > (
+    p > (
+      {&copy; } +
+      time[datetime=2026]{2026} +
+      { Singularwind}
+    )
+  )
+)

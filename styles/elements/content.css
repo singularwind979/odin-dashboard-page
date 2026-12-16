@@ -1,0 +1,41 @@
+/* Elements — content: media, typography, tables, lists */
+
+/* media:
+  `block` removes the baseline gap;
+  `max-width` shrinks it;
+  `height: auto` keeps the ratio */
+:where(img, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* text: long words may break */
+:where(
+  h1, h2, h3, h4, h5, h6,
+  p, li, blockquote, figcaption
+) {
+  overflow-wrap: anywhere;
+}
+
+/* headings: balance short lines */
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+/* prose: pretty avoids orphans */
+:where(p, li, blockquote, figcaption) {
+  text-wrap: pretty;
+}
+
+/* tables: tabular figures align columns */
+:where(table) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* lists:
+  bare lists keep markers;
+  classing a list opts out */
+:where(ul[class], ol[class]) {
+  list-style: none;
+}

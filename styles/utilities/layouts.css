@@ -1,0 +1,606 @@
+/* Utilities — layout: position, inset, flex, grid, gap, alignment.
+   Value tokens live in tokens/boxes.css; structural tokens have no home yet,
+   so tokens/layouts.css is the placeholder waiting for them. */
+
+/* Layout naming — two prefix shapes, two levels:
+  flex-* / grid-*         container setup (display, direction, tracks)
+  flexXXX-* / gridXXX-*   item behaviour (flexweight, gridline, gridcell, gridarea)
+  tracks-* / items-*      container alignment shared by flex and grid:
+                          tracks = the collective track set (grid tracks;
+                          flex lines), items = one item inside its cell/line */
+
+/* position — port = the containing block; viewport / scrollport are spec terms.
+   relative acts as a port (a positioning context for descendants); absolute is
+   positioned to the nearest port; fixed / sticky pin to the viewport / scrollport */
+.as-port { position: relative; }
+.to-port { position: absolute; }
+.to-viewport { position: fixed; }
+.to-scrollport { position: sticky; }
+
+/* inset — pin an edge to 0; compose with a position above. start / end are
+   logical (LTR start = left), so the same classes stay correct under RTL */
+.inset-0 { inset: var(--none); }
+.inset-x-0 { left: var(--none); right: var(--none); }
+.inset-y-0 { top: var(--none); bottom: var(--none); }
+.inset-x-start-0 { left: var(--none); }
+.inset-x-end-0 { right: var(--none); }
+.inset-y-start-0 { top: var(--none); }
+.inset-y-end-0 { bottom: var(--none); }
+
+/* flex — container. .flex marks the display; direction and wrap are the only
+   container-level args and are independent of it. row/col = main axis;
+   single/multi-line = wrap. .flex alone is a row axis, so a column needs
+   .flex-col too */
+.flex { display: flex; }
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.flex-single-line { flex-wrap: nowrap; }
+.flex-multi-line { flex-wrap: wrap; }
+
+/* flex — item. flexweight is the only item-level arg: how the cell's item
+   grows/shrinks. grow = shrink = n, basis auto, so weight-0 is rigid */
+.flexweight-0 { flex: 0 0 auto; }
+.flexweight-1 { flex: 1 1 auto; }
+.flexweight-2 { flex: 2 2 auto; }
+
+/* grid — four nouns, four jobs:
+  line   boundary between tracks    → .gridline-row-s1e3 / .gridline-col-s1e5
+  track  row/column sizing          → .grid-cols-N / .grid-rows-N
+  cell   track intersection         → .gridcell-start-r1c2 / .gridcell-end-r3c5
+  area   named rectangle of cells   → .gridarea-<name> in a page <style> */
+/* grid — container. .grid marks the display; cols/rows define the tracks and
+   are independent of it. cols/rows-N: N equal fluid tracks, N runs 1..12 (min 0
+   so they never overflow the cap). Arbitrary track lists (1fr 3fr 1fr,
+   auto 1fr auto, named lines) are project-specific — put them in a page
+   <style>. No auto-fit variant: the count must be definite before items are
+   known, so a child's min-width cannot set the floor — use
+   .flex.flex-multi-line + .flexweight-* + .min-size-* for a reflowing strip */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.grid-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.grid-cols-11 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.grid-rows-1 { grid-template-rows: repeat(1, minmax(0, 1fr)); }
+.grid-rows-2 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.grid-rows-3 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.grid-rows-4 { grid-template-rows: repeat(4, minmax(0, 1fr)); }
+.grid-rows-5 { grid-template-rows: repeat(5, minmax(0, 1fr)); }
+.grid-rows-6 { grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.grid-rows-7 { grid-template-rows: repeat(7, minmax(0, 1fr)); }
+.grid-rows-8 { grid-template-rows: repeat(8, minmax(0, 1fr)); }
+.grid-rows-9 { grid-template-rows: repeat(9, minmax(0, 1fr)); }
+.grid-rows-10 { grid-template-rows: repeat(10, minmax(0, 1fr)); }
+.grid-rows-11 { grid-template-rows: repeat(11, minmax(0, 1fr)); }
+.grid-rows-12 { grid-template-rows: repeat(12, minmax(0, 1fr)); }
+
+/* grid — line placement. S < E; lines run 1..13 across the 12-track grid:
+   s runs 1..12, e runs S+1..13. e = S+1 places one track; e > S+1 spans;
+   s1e13 spans the whole grid. Line numbers are boundaries, so the end
+   line is exclusive. Compare .gridcell, which is cell-based and inclusive. */
+.gridline-row-s1e2 { grid-row: 1 / 2; }
+.gridline-row-s1e3 { grid-row: 1 / 3; }
+.gridline-row-s1e4 { grid-row: 1 / 4; }
+.gridline-row-s1e5 { grid-row: 1 / 5; }
+.gridline-row-s1e6 { grid-row: 1 / 6; }
+.gridline-row-s1e7 { grid-row: 1 / 7; }
+.gridline-row-s1e8 { grid-row: 1 / 8; }
+.gridline-row-s1e9 { grid-row: 1 / 9; }
+.gridline-row-s1e10 { grid-row: 1 / 10; }
+.gridline-row-s1e11 { grid-row: 1 / 11; }
+.gridline-row-s1e12 { grid-row: 1 / 12; }
+.gridline-row-s1e13 { grid-row: 1 / 13; }
+.gridline-row-s2e3 { grid-row: 2 / 3; }
+.gridline-row-s2e4 { grid-row: 2 / 4; }
+.gridline-row-s2e5 { grid-row: 2 / 5; }
+.gridline-row-s2e6 { grid-row: 2 / 6; }
+.gridline-row-s2e7 { grid-row: 2 / 7; }
+.gridline-row-s2e8 { grid-row: 2 / 8; }
+.gridline-row-s2e9 { grid-row: 2 / 9; }
+.gridline-row-s2e10 { grid-row: 2 / 10; }
+.gridline-row-s2e11 { grid-row: 2 / 11; }
+.gridline-row-s2e12 { grid-row: 2 / 12; }
+.gridline-row-s2e13 { grid-row: 2 / 13; }
+.gridline-row-s3e4 { grid-row: 3 / 4; }
+.gridline-row-s3e5 { grid-row: 3 / 5; }
+.gridline-row-s3e6 { grid-row: 3 / 6; }
+.gridline-row-s3e7 { grid-row: 3 / 7; }
+.gridline-row-s3e8 { grid-row: 3 / 8; }
+.gridline-row-s3e9 { grid-row: 3 / 9; }
+.gridline-row-s3e10 { grid-row: 3 / 10; }
+.gridline-row-s3e11 { grid-row: 3 / 11; }
+.gridline-row-s3e12 { grid-row: 3 / 12; }
+.gridline-row-s3e13 { grid-row: 3 / 13; }
+.gridline-row-s4e5 { grid-row: 4 / 5; }
+.gridline-row-s4e6 { grid-row: 4 / 6; }
+.gridline-row-s4e7 { grid-row: 4 / 7; }
+.gridline-row-s4e8 { grid-row: 4 / 8; }
+.gridline-row-s4e9 { grid-row: 4 / 9; }
+.gridline-row-s4e10 { grid-row: 4 / 10; }
+.gridline-row-s4e11 { grid-row: 4 / 11; }
+.gridline-row-s4e12 { grid-row: 4 / 12; }
+.gridline-row-s4e13 { grid-row: 4 / 13; }
+.gridline-row-s5e6 { grid-row: 5 / 6; }
+.gridline-row-s5e7 { grid-row: 5 / 7; }
+.gridline-row-s5e8 { grid-row: 5 / 8; }
+.gridline-row-s5e9 { grid-row: 5 / 9; }
+.gridline-row-s5e10 { grid-row: 5 / 10; }
+.gridline-row-s5e11 { grid-row: 5 / 11; }
+.gridline-row-s5e12 { grid-row: 5 / 12; }
+.gridline-row-s5e13 { grid-row: 5 / 13; }
+.gridline-row-s6e7 { grid-row: 6 / 7; }
+.gridline-row-s6e8 { grid-row: 6 / 8; }
+.gridline-row-s6e9 { grid-row: 6 / 9; }
+.gridline-row-s6e10 { grid-row: 6 / 10; }
+.gridline-row-s6e11 { grid-row: 6 / 11; }
+.gridline-row-s6e12 { grid-row: 6 / 12; }
+.gridline-row-s6e13 { grid-row: 6 / 13; }
+.gridline-row-s7e8 { grid-row: 7 / 8; }
+.gridline-row-s7e9 { grid-row: 7 / 9; }
+.gridline-row-s7e10 { grid-row: 7 / 10; }
+.gridline-row-s7e11 { grid-row: 7 / 11; }
+.gridline-row-s7e12 { grid-row: 7 / 12; }
+.gridline-row-s7e13 { grid-row: 7 / 13; }
+.gridline-row-s8e9 { grid-row: 8 / 9; }
+.gridline-row-s8e10 { grid-row: 8 / 10; }
+.gridline-row-s8e11 { grid-row: 8 / 11; }
+.gridline-row-s8e12 { grid-row: 8 / 12; }
+.gridline-row-s8e13 { grid-row: 8 / 13; }
+.gridline-row-s9e10 { grid-row: 9 / 10; }
+.gridline-row-s9e11 { grid-row: 9 / 11; }
+.gridline-row-s9e12 { grid-row: 9 / 12; }
+.gridline-row-s9e13 { grid-row: 9 / 13; }
+.gridline-row-s10e11 { grid-row: 10 / 11; }
+.gridline-row-s10e12 { grid-row: 10 / 12; }
+.gridline-row-s10e13 { grid-row: 10 / 13; }
+.gridline-row-s11e12 { grid-row: 11 / 12; }
+.gridline-row-s11e13 { grid-row: 11 / 13; }
+.gridline-row-s12e13 { grid-row: 12 / 13; }
+
+.gridline-col-s1e2 { grid-column: 1 / 2; }
+.gridline-col-s1e3 { grid-column: 1 / 3; }
+.gridline-col-s1e4 { grid-column: 1 / 4; }
+.gridline-col-s1e5 { grid-column: 1 / 5; }
+.gridline-col-s1e6 { grid-column: 1 / 6; }
+.gridline-col-s1e7 { grid-column: 1 / 7; }
+.gridline-col-s1e8 { grid-column: 1 / 8; }
+.gridline-col-s1e9 { grid-column: 1 / 9; }
+.gridline-col-s1e10 { grid-column: 1 / 10; }
+.gridline-col-s1e11 { grid-column: 1 / 11; }
+.gridline-col-s1e12 { grid-column: 1 / 12; }
+.gridline-col-s1e13 { grid-column: 1 / 13; }
+.gridline-col-s2e3 { grid-column: 2 / 3; }
+.gridline-col-s2e4 { grid-column: 2 / 4; }
+.gridline-col-s2e5 { grid-column: 2 / 5; }
+.gridline-col-s2e6 { grid-column: 2 / 6; }
+.gridline-col-s2e7 { grid-column: 2 / 7; }
+.gridline-col-s2e8 { grid-column: 2 / 8; }
+.gridline-col-s2e9 { grid-column: 2 / 9; }
+.gridline-col-s2e10 { grid-column: 2 / 10; }
+.gridline-col-s2e11 { grid-column: 2 / 11; }
+.gridline-col-s2e12 { grid-column: 2 / 12; }
+.gridline-col-s2e13 { grid-column: 2 / 13; }
+.gridline-col-s3e4 { grid-column: 3 / 4; }
+.gridline-col-s3e5 { grid-column: 3 / 5; }
+.gridline-col-s3e6 { grid-column: 3 / 6; }
+.gridline-col-s3e7 { grid-column: 3 / 7; }
+.gridline-col-s3e8 { grid-column: 3 / 8; }
+.gridline-col-s3e9 { grid-column: 3 / 9; }
+.gridline-col-s3e10 { grid-column: 3 / 10; }
+.gridline-col-s3e11 { grid-column: 3 / 11; }
+.gridline-col-s3e12 { grid-column: 3 / 12; }
+.gridline-col-s3e13 { grid-column: 3 / 13; }
+.gridline-col-s4e5 { grid-column: 4 / 5; }
+.gridline-col-s4e6 { grid-column: 4 / 6; }
+.gridline-col-s4e7 { grid-column: 4 / 7; }
+.gridline-col-s4e8 { grid-column: 4 / 8; }
+.gridline-col-s4e9 { grid-column: 4 / 9; }
+.gridline-col-s4e10 { grid-column: 4 / 10; }
+.gridline-col-s4e11 { grid-column: 4 / 11; }
+.gridline-col-s4e12 { grid-column: 4 / 12; }
+.gridline-col-s4e13 { grid-column: 4 / 13; }
+.gridline-col-s5e6 { grid-column: 5 / 6; }
+.gridline-col-s5e7 { grid-column: 5 / 7; }
+.gridline-col-s5e8 { grid-column: 5 / 8; }
+.gridline-col-s5e9 { grid-column: 5 / 9; }
+.gridline-col-s5e10 { grid-column: 5 / 10; }
+.gridline-col-s5e11 { grid-column: 5 / 11; }
+.gridline-col-s5e12 { grid-column: 5 / 12; }
+.gridline-col-s5e13 { grid-column: 5 / 13; }
+.gridline-col-s6e7 { grid-column: 6 / 7; }
+.gridline-col-s6e8 { grid-column: 6 / 8; }
+.gridline-col-s6e9 { grid-column: 6 / 9; }
+.gridline-col-s6e10 { grid-column: 6 / 10; }
+.gridline-col-s6e11 { grid-column: 6 / 11; }
+.gridline-col-s6e12 { grid-column: 6 / 12; }
+.gridline-col-s6e13 { grid-column: 6 / 13; }
+.gridline-col-s7e8 { grid-column: 7 / 8; }
+.gridline-col-s7e9 { grid-column: 7 / 9; }
+.gridline-col-s7e10 { grid-column: 7 / 10; }
+.gridline-col-s7e11 { grid-column: 7 / 11; }
+.gridline-col-s7e12 { grid-column: 7 / 12; }
+.gridline-col-s7e13 { grid-column: 7 / 13; }
+.gridline-col-s8e9 { grid-column: 8 / 9; }
+.gridline-col-s8e10 { grid-column: 8 / 10; }
+.gridline-col-s8e11 { grid-column: 8 / 11; }
+.gridline-col-s8e12 { grid-column: 8 / 12; }
+.gridline-col-s8e13 { grid-column: 8 / 13; }
+.gridline-col-s9e10 { grid-column: 9 / 10; }
+.gridline-col-s9e11 { grid-column: 9 / 11; }
+.gridline-col-s9e12 { grid-column: 9 / 12; }
+.gridline-col-s9e13 { grid-column: 9 / 13; }
+.gridline-col-s10e11 { grid-column: 10 / 11; }
+.gridline-col-s10e12 { grid-column: 10 / 12; }
+.gridline-col-s10e13 { grid-column: 10 / 13; }
+.gridline-col-s11e12 { grid-column: 11 / 12; }
+.gridline-col-s11e13 { grid-column: 11 / 13; }
+.gridline-col-s12e13 { grid-column: 12 / 13; }
+
+/* grid — cell placement. A cell is a track intersection; cell coordinates
+   run 1..12. Start and end are inclusive corners, so gridcell-end-r3c5
+   emits grid-row-end: 4; grid-column-end: 6. A start alone places a 1x1
+   cell; add an end to span cells. Do not combine with .gridline on the
+   same item: both write the row/column placement properties. */
+.gridcell-start-r1c1 { grid-row-start: 1; grid-column-start: 1; }
+.gridcell-start-r1c2 { grid-row-start: 1; grid-column-start: 2; }
+.gridcell-start-r1c3 { grid-row-start: 1; grid-column-start: 3; }
+.gridcell-start-r1c4 { grid-row-start: 1; grid-column-start: 4; }
+.gridcell-start-r1c5 { grid-row-start: 1; grid-column-start: 5; }
+.gridcell-start-r1c6 { grid-row-start: 1; grid-column-start: 6; }
+.gridcell-start-r1c7 { grid-row-start: 1; grid-column-start: 7; }
+.gridcell-start-r1c8 { grid-row-start: 1; grid-column-start: 8; }
+.gridcell-start-r1c9 { grid-row-start: 1; grid-column-start: 9; }
+.gridcell-start-r1c10 { grid-row-start: 1; grid-column-start: 10; }
+.gridcell-start-r1c11 { grid-row-start: 1; grid-column-start: 11; }
+.gridcell-start-r1c12 { grid-row-start: 1; grid-column-start: 12; }
+.gridcell-start-r2c1 { grid-row-start: 2; grid-column-start: 1; }
+.gridcell-start-r2c2 { grid-row-start: 2; grid-column-start: 2; }
+.gridcell-start-r2c3 { grid-row-start: 2; grid-column-start: 3; }
+.gridcell-start-r2c4 { grid-row-start: 2; grid-column-start: 4; }
+.gridcell-start-r2c5 { grid-row-start: 2; grid-column-start: 5; }
+.gridcell-start-r2c6 { grid-row-start: 2; grid-column-start: 6; }
+.gridcell-start-r2c7 { grid-row-start: 2; grid-column-start: 7; }
+.gridcell-start-r2c8 { grid-row-start: 2; grid-column-start: 8; }
+.gridcell-start-r2c9 { grid-row-start: 2; grid-column-start: 9; }
+.gridcell-start-r2c10 { grid-row-start: 2; grid-column-start: 10; }
+.gridcell-start-r2c11 { grid-row-start: 2; grid-column-start: 11; }
+.gridcell-start-r2c12 { grid-row-start: 2; grid-column-start: 12; }
+.gridcell-start-r3c1 { grid-row-start: 3; grid-column-start: 1; }
+.gridcell-start-r3c2 { grid-row-start: 3; grid-column-start: 2; }
+.gridcell-start-r3c3 { grid-row-start: 3; grid-column-start: 3; }
+.gridcell-start-r3c4 { grid-row-start: 3; grid-column-start: 4; }
+.gridcell-start-r3c5 { grid-row-start: 3; grid-column-start: 5; }
+.gridcell-start-r3c6 { grid-row-start: 3; grid-column-start: 6; }
+.gridcell-start-r3c7 { grid-row-start: 3; grid-column-start: 7; }
+.gridcell-start-r3c8 { grid-row-start: 3; grid-column-start: 8; }
+.gridcell-start-r3c9 { grid-row-start: 3; grid-column-start: 9; }
+.gridcell-start-r3c10 { grid-row-start: 3; grid-column-start: 10; }
+.gridcell-start-r3c11 { grid-row-start: 3; grid-column-start: 11; }
+.gridcell-start-r3c12 { grid-row-start: 3; grid-column-start: 12; }
+.gridcell-start-r4c1 { grid-row-start: 4; grid-column-start: 1; }
+.gridcell-start-r4c2 { grid-row-start: 4; grid-column-start: 2; }
+.gridcell-start-r4c3 { grid-row-start: 4; grid-column-start: 3; }
+.gridcell-start-r4c4 { grid-row-start: 4; grid-column-start: 4; }
+.gridcell-start-r4c5 { grid-row-start: 4; grid-column-start: 5; }
+.gridcell-start-r4c6 { grid-row-start: 4; grid-column-start: 6; }
+.gridcell-start-r4c7 { grid-row-start: 4; grid-column-start: 7; }
+.gridcell-start-r4c8 { grid-row-start: 4; grid-column-start: 8; }
+.gridcell-start-r4c9 { grid-row-start: 4; grid-column-start: 9; }
+.gridcell-start-r4c10 { grid-row-start: 4; grid-column-start: 10; }
+.gridcell-start-r4c11 { grid-row-start: 4; grid-column-start: 11; }
+.gridcell-start-r4c12 { grid-row-start: 4; grid-column-start: 12; }
+.gridcell-start-r5c1 { grid-row-start: 5; grid-column-start: 1; }
+.gridcell-start-r5c2 { grid-row-start: 5; grid-column-start: 2; }
+.gridcell-start-r5c3 { grid-row-start: 5; grid-column-start: 3; }
+.gridcell-start-r5c4 { grid-row-start: 5; grid-column-start: 4; }
+.gridcell-start-r5c5 { grid-row-start: 5; grid-column-start: 5; }
+.gridcell-start-r5c6 { grid-row-start: 5; grid-column-start: 6; }
+.gridcell-start-r5c7 { grid-row-start: 5; grid-column-start: 7; }
+.gridcell-start-r5c8 { grid-row-start: 5; grid-column-start: 8; }
+.gridcell-start-r5c9 { grid-row-start: 5; grid-column-start: 9; }
+.gridcell-start-r5c10 { grid-row-start: 5; grid-column-start: 10; }
+.gridcell-start-r5c11 { grid-row-start: 5; grid-column-start: 11; }
+.gridcell-start-r5c12 { grid-row-start: 5; grid-column-start: 12; }
+.gridcell-start-r6c1 { grid-row-start: 6; grid-column-start: 1; }
+.gridcell-start-r6c2 { grid-row-start: 6; grid-column-start: 2; }
+.gridcell-start-r6c3 { grid-row-start: 6; grid-column-start: 3; }
+.gridcell-start-r6c4 { grid-row-start: 6; grid-column-start: 4; }
+.gridcell-start-r6c5 { grid-row-start: 6; grid-column-start: 5; }
+.gridcell-start-r6c6 { grid-row-start: 6; grid-column-start: 6; }
+.gridcell-start-r6c7 { grid-row-start: 6; grid-column-start: 7; }
+.gridcell-start-r6c8 { grid-row-start: 6; grid-column-start: 8; }
+.gridcell-start-r6c9 { grid-row-start: 6; grid-column-start: 9; }
+.gridcell-start-r6c10 { grid-row-start: 6; grid-column-start: 10; }
+.gridcell-start-r6c11 { grid-row-start: 6; grid-column-start: 11; }
+.gridcell-start-r6c12 { grid-row-start: 6; grid-column-start: 12; }
+.gridcell-start-r7c1 { grid-row-start: 7; grid-column-start: 1; }
+.gridcell-start-r7c2 { grid-row-start: 7; grid-column-start: 2; }
+.gridcell-start-r7c3 { grid-row-start: 7; grid-column-start: 3; }
+.gridcell-start-r7c4 { grid-row-start: 7; grid-column-start: 4; }
+.gridcell-start-r7c5 { grid-row-start: 7; grid-column-start: 5; }
+.gridcell-start-r7c6 { grid-row-start: 7; grid-column-start: 6; }
+.gridcell-start-r7c7 { grid-row-start: 7; grid-column-start: 7; }
+.gridcell-start-r7c8 { grid-row-start: 7; grid-column-start: 8; }
+.gridcell-start-r7c9 { grid-row-start: 7; grid-column-start: 9; }
+.gridcell-start-r7c10 { grid-row-start: 7; grid-column-start: 10; }
+.gridcell-start-r7c11 { grid-row-start: 7; grid-column-start: 11; }
+.gridcell-start-r7c12 { grid-row-start: 7; grid-column-start: 12; }
+.gridcell-start-r8c1 { grid-row-start: 8; grid-column-start: 1; }
+.gridcell-start-r8c2 { grid-row-start: 8; grid-column-start: 2; }
+.gridcell-start-r8c3 { grid-row-start: 8; grid-column-start: 3; }
+.gridcell-start-r8c4 { grid-row-start: 8; grid-column-start: 4; }
+.gridcell-start-r8c5 { grid-row-start: 8; grid-column-start: 5; }
+.gridcell-start-r8c6 { grid-row-start: 8; grid-column-start: 6; }
+.gridcell-start-r8c7 { grid-row-start: 8; grid-column-start: 7; }
+.gridcell-start-r8c8 { grid-row-start: 8; grid-column-start: 8; }
+.gridcell-start-r8c9 { grid-row-start: 8; grid-column-start: 9; }
+.gridcell-start-r8c10 { grid-row-start: 8; grid-column-start: 10; }
+.gridcell-start-r8c11 { grid-row-start: 8; grid-column-start: 11; }
+.gridcell-start-r8c12 { grid-row-start: 8; grid-column-start: 12; }
+.gridcell-start-r9c1 { grid-row-start: 9; grid-column-start: 1; }
+.gridcell-start-r9c2 { grid-row-start: 9; grid-column-start: 2; }
+.gridcell-start-r9c3 { grid-row-start: 9; grid-column-start: 3; }
+.gridcell-start-r9c4 { grid-row-start: 9; grid-column-start: 4; }
+.gridcell-start-r9c5 { grid-row-start: 9; grid-column-start: 5; }
+.gridcell-start-r9c6 { grid-row-start: 9; grid-column-start: 6; }
+.gridcell-start-r9c7 { grid-row-start: 9; grid-column-start: 7; }
+.gridcell-start-r9c8 { grid-row-start: 9; grid-column-start: 8; }
+.gridcell-start-r9c9 { grid-row-start: 9; grid-column-start: 9; }
+.gridcell-start-r9c10 { grid-row-start: 9; grid-column-start: 10; }
+.gridcell-start-r9c11 { grid-row-start: 9; grid-column-start: 11; }
+.gridcell-start-r9c12 { grid-row-start: 9; grid-column-start: 12; }
+.gridcell-start-r10c1 { grid-row-start: 10; grid-column-start: 1; }
+.gridcell-start-r10c2 { grid-row-start: 10; grid-column-start: 2; }
+.gridcell-start-r10c3 { grid-row-start: 10; grid-column-start: 3; }
+.gridcell-start-r10c4 { grid-row-start: 10; grid-column-start: 4; }
+.gridcell-start-r10c5 { grid-row-start: 10; grid-column-start: 5; }
+.gridcell-start-r10c6 { grid-row-start: 10; grid-column-start: 6; }
+.gridcell-start-r10c7 { grid-row-start: 10; grid-column-start: 7; }
+.gridcell-start-r10c8 { grid-row-start: 10; grid-column-start: 8; }
+.gridcell-start-r10c9 { grid-row-start: 10; grid-column-start: 9; }
+.gridcell-start-r10c10 { grid-row-start: 10; grid-column-start: 10; }
+.gridcell-start-r10c11 { grid-row-start: 10; grid-column-start: 11; }
+.gridcell-start-r10c12 { grid-row-start: 10; grid-column-start: 12; }
+.gridcell-start-r11c1 { grid-row-start: 11; grid-column-start: 1; }
+.gridcell-start-r11c2 { grid-row-start: 11; grid-column-start: 2; }
+.gridcell-start-r11c3 { grid-row-start: 11; grid-column-start: 3; }
+.gridcell-start-r11c4 { grid-row-start: 11; grid-column-start: 4; }
+.gridcell-start-r11c5 { grid-row-start: 11; grid-column-start: 5; }
+.gridcell-start-r11c6 { grid-row-start: 11; grid-column-start: 6; }
+.gridcell-start-r11c7 { grid-row-start: 11; grid-column-start: 7; }
+.gridcell-start-r11c8 { grid-row-start: 11; grid-column-start: 8; }
+.gridcell-start-r11c9 { grid-row-start: 11; grid-column-start: 9; }
+.gridcell-start-r11c10 { grid-row-start: 11; grid-column-start: 10; }
+.gridcell-start-r11c11 { grid-row-start: 11; grid-column-start: 11; }
+.gridcell-start-r11c12 { grid-row-start: 11; grid-column-start: 12; }
+.gridcell-start-r12c1 { grid-row-start: 12; grid-column-start: 1; }
+.gridcell-start-r12c2 { grid-row-start: 12; grid-column-start: 2; }
+.gridcell-start-r12c3 { grid-row-start: 12; grid-column-start: 3; }
+.gridcell-start-r12c4 { grid-row-start: 12; grid-column-start: 4; }
+.gridcell-start-r12c5 { grid-row-start: 12; grid-column-start: 5; }
+.gridcell-start-r12c6 { grid-row-start: 12; grid-column-start: 6; }
+.gridcell-start-r12c7 { grid-row-start: 12; grid-column-start: 7; }
+.gridcell-start-r12c8 { grid-row-start: 12; grid-column-start: 8; }
+.gridcell-start-r12c9 { grid-row-start: 12; grid-column-start: 9; }
+.gridcell-start-r12c10 { grid-row-start: 12; grid-column-start: 10; }
+.gridcell-start-r12c11 { grid-row-start: 12; grid-column-start: 11; }
+.gridcell-start-r12c12 { grid-row-start: 12; grid-column-start: 12; }
+
+.gridcell-end-r1c1 { grid-row-end: 2; grid-column-end: 2; }
+.gridcell-end-r1c2 { grid-row-end: 2; grid-column-end: 3; }
+.gridcell-end-r1c3 { grid-row-end: 2; grid-column-end: 4; }
+.gridcell-end-r1c4 { grid-row-end: 2; grid-column-end: 5; }
+.gridcell-end-r1c5 { grid-row-end: 2; grid-column-end: 6; }
+.gridcell-end-r1c6 { grid-row-end: 2; grid-column-end: 7; }
+.gridcell-end-r1c7 { grid-row-end: 2; grid-column-end: 8; }
+.gridcell-end-r1c8 { grid-row-end: 2; grid-column-end: 9; }
+.gridcell-end-r1c9 { grid-row-end: 2; grid-column-end: 10; }
+.gridcell-end-r1c10 { grid-row-end: 2; grid-column-end: 11; }
+.gridcell-end-r1c11 { grid-row-end: 2; grid-column-end: 12; }
+.gridcell-end-r1c12 { grid-row-end: 2; grid-column-end: 13; }
+.gridcell-end-r2c1 { grid-row-end: 3; grid-column-end: 2; }
+.gridcell-end-r2c2 { grid-row-end: 3; grid-column-end: 3; }
+.gridcell-end-r2c3 { grid-row-end: 3; grid-column-end: 4; }
+.gridcell-end-r2c4 { grid-row-end: 3; grid-column-end: 5; }
+.gridcell-end-r2c5 { grid-row-end: 3; grid-column-end: 6; }
+.gridcell-end-r2c6 { grid-row-end: 3; grid-column-end: 7; }
+.gridcell-end-r2c7 { grid-row-end: 3; grid-column-end: 8; }
+.gridcell-end-r2c8 { grid-row-end: 3; grid-column-end: 9; }
+.gridcell-end-r2c9 { grid-row-end: 3; grid-column-end: 10; }
+.gridcell-end-r2c10 { grid-row-end: 3; grid-column-end: 11; }
+.gridcell-end-r2c11 { grid-row-end: 3; grid-column-end: 12; }
+.gridcell-end-r2c12 { grid-row-end: 3; grid-column-end: 13; }
+.gridcell-end-r3c1 { grid-row-end: 4; grid-column-end: 2; }
+.gridcell-end-r3c2 { grid-row-end: 4; grid-column-end: 3; }
+.gridcell-end-r3c3 { grid-row-end: 4; grid-column-end: 4; }
+.gridcell-end-r3c4 { grid-row-end: 4; grid-column-end: 5; }
+.gridcell-end-r3c5 { grid-row-end: 4; grid-column-end: 6; }
+.gridcell-end-r3c6 { grid-row-end: 4; grid-column-end: 7; }
+.gridcell-end-r3c7 { grid-row-end: 4; grid-column-end: 8; }
+.gridcell-end-r3c8 { grid-row-end: 4; grid-column-end: 9; }
+.gridcell-end-r3c9 { grid-row-end: 4; grid-column-end: 10; }
+.gridcell-end-r3c10 { grid-row-end: 4; grid-column-end: 11; }
+.gridcell-end-r3c11 { grid-row-end: 4; grid-column-end: 12; }
+.gridcell-end-r3c12 { grid-row-end: 4; grid-column-end: 13; }
+.gridcell-end-r4c1 { grid-row-end: 5; grid-column-end: 2; }
+.gridcell-end-r4c2 { grid-row-end: 5; grid-column-end: 3; }
+.gridcell-end-r4c3 { grid-row-end: 5; grid-column-end: 4; }
+.gridcell-end-r4c4 { grid-row-end: 5; grid-column-end: 5; }
+.gridcell-end-r4c5 { grid-row-end: 5; grid-column-end: 6; }
+.gridcell-end-r4c6 { grid-row-end: 5; grid-column-end: 7; }
+.gridcell-end-r4c7 { grid-row-end: 5; grid-column-end: 8; }
+.gridcell-end-r4c8 { grid-row-end: 5; grid-column-end: 9; }
+.gridcell-end-r4c9 { grid-row-end: 5; grid-column-end: 10; }
+.gridcell-end-r4c10 { grid-row-end: 5; grid-column-end: 11; }
+.gridcell-end-r4c11 { grid-row-end: 5; grid-column-end: 12; }
+.gridcell-end-r4c12 { grid-row-end: 5; grid-column-end: 13; }
+.gridcell-end-r5c1 { grid-row-end: 6; grid-column-end: 2; }
+.gridcell-end-r5c2 { grid-row-end: 6; grid-column-end: 3; }
+.gridcell-end-r5c3 { grid-row-end: 6; grid-column-end: 4; }
+.gridcell-end-r5c4 { grid-row-end: 6; grid-column-end: 5; }
+.gridcell-end-r5c5 { grid-row-end: 6; grid-column-end: 6; }
+.gridcell-end-r5c6 { grid-row-end: 6; grid-column-end: 7; }
+.gridcell-end-r5c7 { grid-row-end: 6; grid-column-end: 8; }
+.gridcell-end-r5c8 { grid-row-end: 6; grid-column-end: 9; }
+.gridcell-end-r5c9 { grid-row-end: 6; grid-column-end: 10; }
+.gridcell-end-r5c10 { grid-row-end: 6; grid-column-end: 11; }
+.gridcell-end-r5c11 { grid-row-end: 6; grid-column-end: 12; }
+.gridcell-end-r5c12 { grid-row-end: 6; grid-column-end: 13; }
+.gridcell-end-r6c1 { grid-row-end: 7; grid-column-end: 2; }
+.gridcell-end-r6c2 { grid-row-end: 7; grid-column-end: 3; }
+.gridcell-end-r6c3 { grid-row-end: 7; grid-column-end: 4; }
+.gridcell-end-r6c4 { grid-row-end: 7; grid-column-end: 5; }
+.gridcell-end-r6c5 { grid-row-end: 7; grid-column-end: 6; }
+.gridcell-end-r6c6 { grid-row-end: 7; grid-column-end: 7; }
+.gridcell-end-r6c7 { grid-row-end: 7; grid-column-end: 8; }
+.gridcell-end-r6c8 { grid-row-end: 7; grid-column-end: 9; }
+.gridcell-end-r6c9 { grid-row-end: 7; grid-column-end: 10; }
+.gridcell-end-r6c10 { grid-row-end: 7; grid-column-end: 11; }
+.gridcell-end-r6c11 { grid-row-end: 7; grid-column-end: 12; }
+.gridcell-end-r6c12 { grid-row-end: 7; grid-column-end: 13; }
+.gridcell-end-r7c1 { grid-row-end: 8; grid-column-end: 2; }
+.gridcell-end-r7c2 { grid-row-end: 8; grid-column-end: 3; }
+.gridcell-end-r7c3 { grid-row-end: 8; grid-column-end: 4; }
+.gridcell-end-r7c4 { grid-row-end: 8; grid-column-end: 5; }
+.gridcell-end-r7c5 { grid-row-end: 8; grid-column-end: 6; }
+.gridcell-end-r7c6 { grid-row-end: 8; grid-column-end: 7; }
+.gridcell-end-r7c7 { grid-row-end: 8; grid-column-end: 8; }
+.gridcell-end-r7c8 { grid-row-end: 8; grid-column-end: 9; }
+.gridcell-end-r7c9 { grid-row-end: 8; grid-column-end: 10; }
+.gridcell-end-r7c10 { grid-row-end: 8; grid-column-end: 11; }
+.gridcell-end-r7c11 { grid-row-end: 8; grid-column-end: 12; }
+.gridcell-end-r7c12 { grid-row-end: 8; grid-column-end: 13; }
+.gridcell-end-r8c1 { grid-row-end: 9; grid-column-end: 2; }
+.gridcell-end-r8c2 { grid-row-end: 9; grid-column-end: 3; }
+.gridcell-end-r8c3 { grid-row-end: 9; grid-column-end: 4; }
+.gridcell-end-r8c4 { grid-row-end: 9; grid-column-end: 5; }
+.gridcell-end-r8c5 { grid-row-end: 9; grid-column-end: 6; }
+.gridcell-end-r8c6 { grid-row-end: 9; grid-column-end: 7; }
+.gridcell-end-r8c7 { grid-row-end: 9; grid-column-end: 8; }
+.gridcell-end-r8c8 { grid-row-end: 9; grid-column-end: 9; }
+.gridcell-end-r8c9 { grid-row-end: 9; grid-column-end: 10; }
+.gridcell-end-r8c10 { grid-row-end: 9; grid-column-end: 11; }
+.gridcell-end-r8c11 { grid-row-end: 9; grid-column-end: 12; }
+.gridcell-end-r8c12 { grid-row-end: 9; grid-column-end: 13; }
+.gridcell-end-r9c1 { grid-row-end: 10; grid-column-end: 2; }
+.gridcell-end-r9c2 { grid-row-end: 10; grid-column-end: 3; }
+.gridcell-end-r9c3 { grid-row-end: 10; grid-column-end: 4; }
+.gridcell-end-r9c4 { grid-row-end: 10; grid-column-end: 5; }
+.gridcell-end-r9c5 { grid-row-end: 10; grid-column-end: 6; }
+.gridcell-end-r9c6 { grid-row-end: 10; grid-column-end: 7; }
+.gridcell-end-r9c7 { grid-row-end: 10; grid-column-end: 8; }
+.gridcell-end-r9c8 { grid-row-end: 10; grid-column-end: 9; }
+.gridcell-end-r9c9 { grid-row-end: 10; grid-column-end: 10; }
+.gridcell-end-r9c10 { grid-row-end: 10; grid-column-end: 11; }
+.gridcell-end-r9c11 { grid-row-end: 10; grid-column-end: 12; }
+.gridcell-end-r9c12 { grid-row-end: 10; grid-column-end: 13; }
+.gridcell-end-r10c1 { grid-row-end: 11; grid-column-end: 2; }
+.gridcell-end-r10c2 { grid-row-end: 11; grid-column-end: 3; }
+.gridcell-end-r10c3 { grid-row-end: 11; grid-column-end: 4; }
+.gridcell-end-r10c4 { grid-row-end: 11; grid-column-end: 5; }
+.gridcell-end-r10c5 { grid-row-end: 11; grid-column-end: 6; }
+.gridcell-end-r10c6 { grid-row-end: 11; grid-column-end: 7; }
+.gridcell-end-r10c7 { grid-row-end: 11; grid-column-end: 8; }
+.gridcell-end-r10c8 { grid-row-end: 11; grid-column-end: 9; }
+.gridcell-end-r10c9 { grid-row-end: 11; grid-column-end: 10; }
+.gridcell-end-r10c10 { grid-row-end: 11; grid-column-end: 11; }
+.gridcell-end-r10c11 { grid-row-end: 11; grid-column-end: 12; }
+.gridcell-end-r10c12 { grid-row-end: 11; grid-column-end: 13; }
+.gridcell-end-r11c1 { grid-row-end: 12; grid-column-end: 2; }
+.gridcell-end-r11c2 { grid-row-end: 12; grid-column-end: 3; }
+.gridcell-end-r11c3 { grid-row-end: 12; grid-column-end: 4; }
+.gridcell-end-r11c4 { grid-row-end: 12; grid-column-end: 5; }
+.gridcell-end-r11c5 { grid-row-end: 12; grid-column-end: 6; }
+.gridcell-end-r11c6 { grid-row-end: 12; grid-column-end: 7; }
+.gridcell-end-r11c7 { grid-row-end: 12; grid-column-end: 8; }
+.gridcell-end-r11c8 { grid-row-end: 12; grid-column-end: 9; }
+.gridcell-end-r11c9 { grid-row-end: 12; grid-column-end: 10; }
+.gridcell-end-r11c10 { grid-row-end: 12; grid-column-end: 11; }
+.gridcell-end-r11c11 { grid-row-end: 12; grid-column-end: 12; }
+.gridcell-end-r11c12 { grid-row-end: 12; grid-column-end: 13; }
+.gridcell-end-r12c1 { grid-row-end: 13; grid-column-end: 2; }
+.gridcell-end-r12c2 { grid-row-end: 13; grid-column-end: 3; }
+.gridcell-end-r12c3 { grid-row-end: 13; grid-column-end: 4; }
+.gridcell-end-r12c4 { grid-row-end: 13; grid-column-end: 5; }
+.gridcell-end-r12c5 { grid-row-end: 13; grid-column-end: 6; }
+.gridcell-end-r12c6 { grid-row-end: 13; grid-column-end: 7; }
+.gridcell-end-r12c7 { grid-row-end: 13; grid-column-end: 8; }
+.gridcell-end-r12c8 { grid-row-end: 13; grid-column-end: 9; }
+.gridcell-end-r12c9 { grid-row-end: 13; grid-column-end: 10; }
+.gridcell-end-r12c10 { grid-row-end: 13; grid-column-end: 11; }
+.gridcell-end-r12c11 { grid-row-end: 13; grid-column-end: 12; }
+.gridcell-end-r12c12 { grid-row-end: 13; grid-column-end: 13; }
+
+/* grid — area placement. Area names are project vocabulary, so no classes
+   ship here. Define the template and its placements together in a page
+   <style>:
+     #shell { grid-template-areas: "head head" "side main"; }
+     .gridarea-head { grid-area: head; }
+   The template is a container rule; .gridarea-<name> is the item rule. */
+
+/* alignment — gap */
+.g-1 { gap: var(--space-1); }
+.g-2 { gap: var(--space-2); }
+.g-3 { gap: var(--space-3); }
+.g-4 { gap: var(--space-4); }
+.g-5 { gap: var(--space-5); }
+.g-6 { gap: var(--space-6); }
+
+.g-x-1 { column-gap: var(--space-1); }
+.g-x-2 { column-gap: var(--space-2); }
+.g-x-3 { column-gap: var(--space-3); }
+.g-x-4 { column-gap: var(--space-4); }
+.g-x-5 { column-gap: var(--space-5); }
+.g-x-6 { column-gap: var(--space-6); }
+
+.g-y-1 { row-gap: var(--space-1); }
+.g-y-2 { row-gap: var(--space-2); }
+.g-y-3 { row-gap: var(--space-3); }
+.g-y-4 { row-gap: var(--space-4); }
+.g-y-5 { row-gap: var(--space-5); }
+.g-y-6 { row-gap: var(--space-6); }
+
+/* alignment — flex. flex is 1d, so only a diagonal of the matrix is allowed:
+   tracks-main (justify-content) and items-cross (align-items). tracks-cross is
+   not exposed today — it only matters for wrapped flex lines. items-main is
+   forbidden because justify-items does not apply to flex. Level-axis-value
+   order: tracks/items first, then axis, then position. stretch is the default,
+   so no utility; no self-* (too tiny an adjustment to expose) */
+.tracks-main-spaced { justify-content: space-between; }
+.tracks-main-start { justify-content: flex-start; }
+.tracks-main-center { justify-content: center; }
+.tracks-main-end { justify-content: flex-end; }
+
+.items-cross-start { align-items: flex-start; }
+.items-cross-center { align-items: center; }
+.items-cross-end { align-items: flex-end; }
+
+/* alignment — grid. grid is 2d, so the full matrix is allowed: tracks/items on
+   both row (inline / justify) and col (block / align) axes. tracks-* distributes
+   the track set (justify-content / align-content); items-* aligns one item
+   within its cell (justify-items / align-items). Level-axis-value order
+   throughout. stretch is the default, so no utility; no self-* */
+.tracks-row-spaced { justify-content: space-between; }
+.tracks-row-start { justify-content: start; }
+.tracks-row-center { justify-content: center; }
+.tracks-row-end { justify-content: end; }
+
+.tracks-col-spaced { align-content: space-between; }
+.tracks-col-start { align-content: start; }
+.tracks-col-center { align-content: center; }
+.tracks-col-end { align-content: end; }
+
+.items-row-start { justify-items: start; }
+.items-row-center { justify-items: center; }
+.items-row-end { justify-items: end; }
+
+.items-col-start { align-items: start; }
+.items-col-center { align-items: center; }
+.items-col-end { align-items: end; }

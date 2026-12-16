@@ -1,0 +1,319 @@
+/* Utilities — box: size, spacing, edge, radius, shadow, opacity.
+   Value tokens live in tokens/boxes.css. */
+
+/* size — the step a box asks for, not a guarantee of its width: width is capped
+   at the container with the same guard as min-size and fixed-size, so a step
+   wider than its parent resolves to the parent, while height holds its step
+   either way. Expect a rectangle, not a square, in a tight parent */
+.size-1 { width: min(var(--size-1), var(--quarter-4)); height: var(--size-1); }
+.size-2 { width: min(var(--size-2), var(--quarter-4)); height: var(--size-2); }
+.size-3 { width: min(var(--size-3), var(--quarter-4)); height: var(--size-3); }
+.size-4 { width: min(var(--size-4), var(--quarter-4)); height: var(--size-4); }
+.size-5 { width: min(var(--size-5), var(--quarter-4)); height: var(--size-5); }
+.size-6 { width: min(var(--size-6), var(--quarter-4)); height: var(--size-6); }
+.size-7 { width: min(var(--size-7), var(--quarter-4)); height: var(--size-7); }
+.size-8 { width: min(var(--size-8), var(--quarter-4)); height: var(--size-8); }
+.size-9 { width: min(var(--size-9), var(--quarter-4)); height: var(--size-9); }
+.size-10 { width: min(var(--size-10), var(--quarter-4)); height: var(--size-10); }
+
+.size-x-1 { width: min(var(--size-1), var(--quarter-4)); }
+.size-x-2 { width: min(var(--size-2), var(--quarter-4)); }
+.size-x-3 { width: min(var(--size-3), var(--quarter-4)); }
+.size-x-4 { width: min(var(--size-4), var(--quarter-4)); }
+.size-x-5 { width: min(var(--size-5), var(--quarter-4)); }
+.size-x-6 { width: min(var(--size-6), var(--quarter-4)); }
+.size-x-7 { width: min(var(--size-7), var(--quarter-4)); }
+.size-x-8 { width: min(var(--size-8), var(--quarter-4)); }
+.size-x-9 { width: min(var(--size-9), var(--quarter-4)); }
+.size-x-10 { width: min(var(--size-10), var(--quarter-4)); }
+
+.size-y-1 { height: var(--size-1); }
+.size-y-2 { height: var(--size-2); }
+.size-y-3 { height: var(--size-3); }
+.size-y-4 { height: var(--size-4); }
+.size-y-5 { height: var(--size-5); }
+.size-y-6 { height: var(--size-6); }
+.size-y-7 { height: var(--size-7); }
+.size-y-8 { height: var(--size-8); }
+.size-y-9 { height: var(--size-9); }
+.size-y-10 { height: var(--size-10); }
+
+/* min-size — the floor a box will not shrink below, without fixing its ceiling:
+   the card pattern pairs .min-size-x-* with .flex.flex-multi-line + .flexweight-1,
+   so a card keeps at least this width yet still grows to fill its line, and the
+   strip reflows by wrapping once the floor no longer fits. A grid auto-fit track
+   cannot do this: its repeat count must be definite before the items are known,
+   so a child's min-width can never set the track floor. min-width is capped at
+   the container like fixed-size, but nothing here constrains max — floor alone,
+   not a rigid box */
+.min-size-1 { min-width: min(var(--size-1), var(--quarter-4)); min-height: var(--size-1); }
+.min-size-2 { min-width: min(var(--size-2), var(--quarter-4)); min-height: var(--size-2); }
+.min-size-3 { min-width: min(var(--size-3), var(--quarter-4)); min-height: var(--size-3); }
+.min-size-4 { min-width: min(var(--size-4), var(--quarter-4)); min-height: var(--size-4); }
+.min-size-5 { min-width: min(var(--size-5), var(--quarter-4)); min-height: var(--size-5); }
+.min-size-6 { min-width: min(var(--size-6), var(--quarter-4)); min-height: var(--size-6); }
+.min-size-7 { min-width: min(var(--size-7), var(--quarter-4)); min-height: var(--size-7); }
+.min-size-8 { min-width: min(var(--size-8), var(--quarter-4)); min-height: var(--size-8); }
+.min-size-9 { min-width: min(var(--size-9), var(--quarter-4)); min-height: var(--size-9); }
+.min-size-10 { min-width: min(var(--size-10), var(--quarter-4)); min-height: var(--size-10); }
+
+.min-size-x-1 { min-width: min(var(--size-1), var(--quarter-4)); }
+.min-size-x-2 { min-width: min(var(--size-2), var(--quarter-4)); }
+.min-size-x-3 { min-width: min(var(--size-3), var(--quarter-4)); }
+.min-size-x-4 { min-width: min(var(--size-4), var(--quarter-4)); }
+.min-size-x-5 { min-width: min(var(--size-5), var(--quarter-4)); }
+.min-size-x-6 { min-width: min(var(--size-6), var(--quarter-4)); }
+.min-size-x-7 { min-width: min(var(--size-7), var(--quarter-4)); }
+.min-size-x-8 { min-width: min(var(--size-8), var(--quarter-4)); }
+.min-size-x-9 { min-width: min(var(--size-9), var(--quarter-4)); }
+.min-size-x-10 { min-width: min(var(--size-10), var(--quarter-4)); }
+
+.min-size-y-1 { min-height: var(--size-1); }
+.min-size-y-2 { min-height: var(--size-2); }
+.min-size-y-3 { min-height: var(--size-3); }
+.min-size-y-4 { min-height: var(--size-4); }
+.min-size-y-5 { min-height: var(--size-5); }
+.min-size-y-6 { min-height: var(--size-6); }
+.min-size-y-7 { min-height: var(--size-7); }
+.min-size-y-8 { min-height: var(--size-8); }
+.min-size-y-9 { min-height: var(--size-9); }
+.min-size-y-10 { min-height: var(--size-10); }
+
+/* max-size — the ceiling a box will not grow past, without fixing its floor: the
+   mirror of min-size. Unlike min-size and fixed-size it needs no container guard:
+   a max only lowers a box, so a step wider than its container still resolves to
+   the container instead of forcing overflow. Pair floor and ceiling when both
+   ends are known; use fixed-size when the box must be rigid */
+.max-size-1 { max-width: var(--size-1); max-height: var(--size-1); }
+.max-size-2 { max-width: var(--size-2); max-height: var(--size-2); }
+.max-size-3 { max-width: var(--size-3); max-height: var(--size-3); }
+.max-size-4 { max-width: var(--size-4); max-height: var(--size-4); }
+.max-size-5 { max-width: var(--size-5); max-height: var(--size-5); }
+.max-size-6 { max-width: var(--size-6); max-height: var(--size-6); }
+.max-size-7 { max-width: var(--size-7); max-height: var(--size-7); }
+.max-size-8 { max-width: var(--size-8); max-height: var(--size-8); }
+.max-size-9 { max-width: var(--size-9); max-height: var(--size-9); }
+.max-size-10 { max-width: var(--size-10); max-height: var(--size-10); }
+
+.max-size-x-1 { max-width: var(--size-1); }
+.max-size-x-2 { max-width: var(--size-2); }
+.max-size-x-3 { max-width: var(--size-3); }
+.max-size-x-4 { max-width: var(--size-4); }
+.max-size-x-5 { max-width: var(--size-5); }
+.max-size-x-6 { max-width: var(--size-6); }
+.max-size-x-7 { max-width: var(--size-7); }
+.max-size-x-8 { max-width: var(--size-8); }
+.max-size-x-9 { max-width: var(--size-9); }
+.max-size-x-10 { max-width: var(--size-10); }
+
+.max-size-y-1 { max-height: var(--size-1); }
+.max-size-y-2 { max-height: var(--size-2); }
+.max-size-y-3 { max-height: var(--size-3); }
+.max-size-y-4 { max-height: var(--size-4); }
+.max-size-y-5 { max-height: var(--size-5); }
+.max-size-y-6 { max-height: var(--size-6); }
+.max-size-y-7 { max-height: var(--size-7); }
+.max-size-y-8 { max-height: var(--size-8); }
+.max-size-y-9 { max-height: var(--size-9); }
+.max-size-y-10 { max-height: var(--size-10); }
+
+/* fixed — a box that refuses to be stretched or shrunk by its parent, which is
+   why it declares min rather than width. min-width outranks both width and
+   max-width, so it is capped at the container too: fixed means not-flexible,
+   never wider-than-what-holds-it */
+.fixed-size-1 { min-width: min(var(--size-1), var(--quarter-4)); max-width: var(--size-1); min-height: var(--size-1); max-height: var(--size-1); }
+.fixed-size-2 { min-width: min(var(--size-2), var(--quarter-4)); max-width: var(--size-2); min-height: var(--size-2); max-height: var(--size-2); }
+.fixed-size-3 { min-width: min(var(--size-3), var(--quarter-4)); max-width: var(--size-3); min-height: var(--size-3); max-height: var(--size-3); }
+.fixed-size-4 { min-width: min(var(--size-4), var(--quarter-4)); max-width: var(--size-4); min-height: var(--size-4); max-height: var(--size-4); }
+.fixed-size-5 { min-width: min(var(--size-5), var(--quarter-4)); max-width: var(--size-5); min-height: var(--size-5); max-height: var(--size-5); }
+.fixed-size-6 { min-width: min(var(--size-6), var(--quarter-4)); max-width: var(--size-6); min-height: var(--size-6); max-height: var(--size-6); }
+.fixed-size-7 { min-width: min(var(--size-7), var(--quarter-4)); max-width: var(--size-7); min-height: var(--size-7); max-height: var(--size-7); }
+.fixed-size-8 { min-width: min(var(--size-8), var(--quarter-4)); max-width: var(--size-8); min-height: var(--size-8); max-height: var(--size-8); }
+.fixed-size-9 { min-width: min(var(--size-9), var(--quarter-4)); max-width: var(--size-9); min-height: var(--size-9); max-height: var(--size-9); }
+.fixed-size-10 { min-width: min(var(--size-10), var(--quarter-4)); max-width: var(--size-10); min-height: var(--size-10); max-height: var(--size-10); }
+
+.fixed-size-x-1 { min-width: min(var(--size-1), var(--quarter-4)); max-width: var(--size-1); }
+.fixed-size-x-2 { min-width: min(var(--size-2), var(--quarter-4)); max-width: var(--size-2); }
+.fixed-size-x-3 { min-width: min(var(--size-3), var(--quarter-4)); max-width: var(--size-3); }
+.fixed-size-x-4 { min-width: min(var(--size-4), var(--quarter-4)); max-width: var(--size-4); }
+.fixed-size-x-5 { min-width: min(var(--size-5), var(--quarter-4)); max-width: var(--size-5); }
+.fixed-size-x-6 { min-width: min(var(--size-6), var(--quarter-4)); max-width: var(--size-6); }
+.fixed-size-x-7 { min-width: min(var(--size-7), var(--quarter-4)); max-width: var(--size-7); }
+.fixed-size-x-8 { min-width: min(var(--size-8), var(--quarter-4)); max-width: var(--size-8); }
+.fixed-size-x-9 { min-width: min(var(--size-9), var(--quarter-4)); max-width: var(--size-9); }
+.fixed-size-x-10 { min-width: min(var(--size-10), var(--quarter-4)); max-width: var(--size-10); }
+
+.fixed-size-y-1 { min-height: var(--size-1); max-height: var(--size-1); }
+.fixed-size-y-2 { min-height: var(--size-2); max-height: var(--size-2); }
+.fixed-size-y-3 { min-height: var(--size-3); max-height: var(--size-3); }
+.fixed-size-y-4 { min-height: var(--size-4); max-height: var(--size-4); }
+.fixed-size-y-5 { min-height: var(--size-5); max-height: var(--size-5); }
+.fixed-size-y-6 { min-height: var(--size-6); max-height: var(--size-6); }
+.fixed-size-y-7 { min-height: var(--size-7); max-height: var(--size-7); }
+.fixed-size-y-8 { min-height: var(--size-8); max-height: var(--size-8); }
+.fixed-size-y-9 { min-height: var(--size-9); max-height: var(--size-9); }
+.fixed-size-y-10 { min-height: var(--size-10); max-height: var(--size-10); }
+
+/* proportion — the shape a box keeps, independent of its size.
+   Each pins height to the resolved width, so pair it with a width utility
+   (e.g. .size-x-6). Ratios are WxH; no aliases, one class per proportion */
+.ratio-1x1  { aspect-ratio: 1; }
+.ratio-4x3  { aspect-ratio: 4 / 3; }
+.ratio-16x9 { aspect-ratio: 16 / 9; }
+
+/* spacing */
+.m-1 { margin: var(--space-1); }
+.m-2 { margin: var(--space-2); }
+.m-3 { margin: var(--space-3); }
+.m-4 { margin: var(--space-4); }
+.m-5 { margin: var(--space-5); }
+.m-6 { margin: var(--space-6); }
+
+.m-x-1 { margin-left: var(--space-1); margin-right: var(--space-1); }
+.m-x-2 { margin-left: var(--space-2); margin-right: var(--space-2); }
+.m-x-3 { margin-left: var(--space-3); margin-right: var(--space-3); }
+.m-x-4 { margin-left: var(--space-4); margin-right: var(--space-4); }
+.m-x-5 { margin-left: var(--space-5); margin-right: var(--space-5); }
+.m-x-6 { margin-left: var(--space-6); margin-right: var(--space-6); }
+
+.m-y-1 { margin-top: var(--space-1); margin-bottom: var(--space-1); }
+.m-y-2 { margin-top: var(--space-2); margin-bottom: var(--space-2); }
+.m-y-3 { margin-top: var(--space-3); margin-bottom: var(--space-3); }
+.m-y-4 { margin-top: var(--space-4); margin-bottom: var(--space-4); }
+.m-y-5 { margin-top: var(--space-5); margin-bottom: var(--space-5); }
+.m-y-6 { margin-top: var(--space-6); margin-bottom: var(--space-6); }
+
+/* margin — single edges (logical: start = left in LTR) */
+.m-x-start-1 { margin-left: var(--space-1); }
+.m-x-start-2 { margin-left: var(--space-2); }
+.m-x-start-3 { margin-left: var(--space-3); }
+.m-x-start-4 { margin-left: var(--space-4); }
+.m-x-start-5 { margin-left: var(--space-5); }
+.m-x-start-6 { margin-left: var(--space-6); }
+.m-x-end-1 { margin-right: var(--space-1); }
+.m-x-end-2 { margin-right: var(--space-2); }
+.m-x-end-3 { margin-right: var(--space-3); }
+.m-x-end-4 { margin-right: var(--space-4); }
+.m-x-end-5 { margin-right: var(--space-5); }
+.m-x-end-6 { margin-right: var(--space-6); }
+.m-y-start-1 { margin-top: var(--space-1); }
+.m-y-start-2 { margin-top: var(--space-2); }
+.m-y-start-3 { margin-top: var(--space-3); }
+.m-y-start-4 { margin-top: var(--space-4); }
+.m-y-start-5 { margin-top: var(--space-5); }
+.m-y-start-6 { margin-top: var(--space-6); }
+.m-y-end-1 { margin-bottom: var(--space-1); }
+.m-y-end-2 { margin-bottom: var(--space-2); }
+.m-y-end-3 { margin-bottom: var(--space-3); }
+.m-y-end-4 { margin-bottom: var(--space-4); }
+.m-y-end-5 { margin-bottom: var(--space-5); }
+.m-y-end-6 { margin-bottom: var(--space-6); }
+
+.p-1 { padding: var(--space-1); }
+.p-2 { padding: var(--space-2); }
+.p-3 { padding: var(--space-3); }
+.p-4 { padding: var(--space-4); }
+.p-5 { padding: var(--space-5); }
+.p-6 { padding: var(--space-6); }
+
+.p-x-1 { padding-left: var(--space-1); padding-right: var(--space-1); }
+.p-x-2 { padding-left: var(--space-2); padding-right: var(--space-2); }
+.p-x-3 { padding-left: var(--space-3); padding-right: var(--space-3); }
+.p-x-4 { padding-left: var(--space-4); padding-right: var(--space-4); }
+.p-x-5 { padding-left: var(--space-5); padding-right: var(--space-5); }
+.p-x-6 { padding-left: var(--space-6); padding-right: var(--space-6); }
+
+.p-y-1 { padding-top: var(--space-1); padding-bottom: var(--space-1); }
+.p-y-2 { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.p-y-3 { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.p-y-4 { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.p-y-5 { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+.p-y-6 { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+
+/* padding — single edges (logical: start = left in LTR) */
+.p-x-start-1 { padding-left: var(--space-1); }
+.p-x-start-2 { padding-left: var(--space-2); }
+.p-x-start-3 { padding-left: var(--space-3); }
+.p-x-start-4 { padding-left: var(--space-4); }
+.p-x-start-5 { padding-left: var(--space-5); }
+.p-x-start-6 { padding-left: var(--space-6); }
+.p-x-end-1 { padding-right: var(--space-1); }
+.p-x-end-2 { padding-right: var(--space-2); }
+.p-x-end-3 { padding-right: var(--space-3); }
+.p-x-end-4 { padding-right: var(--space-4); }
+.p-x-end-5 { padding-right: var(--space-5); }
+.p-x-end-6 { padding-right: var(--space-6); }
+.p-y-start-1 { padding-top: var(--space-1); }
+.p-y-start-2 { padding-top: var(--space-2); }
+.p-y-start-3 { padding-top: var(--space-3); }
+.p-y-start-4 { padding-top: var(--space-4); }
+.p-y-start-5 { padding-top: var(--space-5); }
+.p-y-start-6 { padding-top: var(--space-6); }
+.p-y-end-1 { padding-bottom: var(--space-1); }
+.p-y-end-2 { padding-bottom: var(--space-2); }
+.p-y-end-3 { padding-bottom: var(--space-3); }
+.p-y-end-4 { padding-bottom: var(--space-4); }
+.p-y-end-5 { padding-bottom: var(--space-5); }
+.p-y-end-6 { padding-bottom: var(--space-6); }
+
+/* edge */
+.b-1 { border-width: var(--line-1); }
+.b-2 { border-width: var(--line-2); }
+.b-3 { border-width: var(--line-3); }
+.b-4 { border-width: var(--line-4); }
+
+.b-x-1 { border-left-width: var(--line-1); border-right-width: var(--line-1); }
+.b-x-2 { border-left-width: var(--line-2); border-right-width: var(--line-2); }
+.b-x-3 { border-left-width: var(--line-3); border-right-width: var(--line-3); }
+.b-x-4 { border-left-width: var(--line-4); border-right-width: var(--line-4); }
+
+.b-y-1 { border-top-width: var(--line-1); border-bottom-width: var(--line-1); }
+.b-y-2 { border-top-width: var(--line-2); border-bottom-width: var(--line-2); }
+.b-y-3 { border-top-width: var(--line-3); border-bottom-width: var(--line-3); }
+.b-y-4 { border-top-width: var(--line-4); border-bottom-width: var(--line-4); }
+
+/* border — single edges (logical: start = left in LTR) */
+.b-x-start-1 { border-left-width: var(--line-1); }
+.b-x-start-2 { border-left-width: var(--line-2); }
+.b-x-start-3 { border-left-width: var(--line-3); }
+.b-x-start-4 { border-left-width: var(--line-4); }
+.b-x-end-1 { border-right-width: var(--line-1); }
+.b-x-end-2 { border-right-width: var(--line-2); }
+.b-x-end-3 { border-right-width: var(--line-3); }
+.b-x-end-4 { border-right-width: var(--line-4); }
+.b-y-start-1 { border-top-width: var(--line-1); }
+.b-y-start-2 { border-top-width: var(--line-2); }
+.b-y-start-3 { border-top-width: var(--line-3); }
+.b-y-start-4 { border-top-width: var(--line-4); }
+.b-y-end-1 { border-bottom-width: var(--line-1); }
+.b-y-end-2 { border-bottom-width: var(--line-2); }
+.b-y-end-3 { border-bottom-width: var(--line-3); }
+.b-y-end-4 { border-bottom-width: var(--line-4); }
+
+/* style — the elements layer gives every element border-style: solid, so nothing else can
+   draw anything but a solid line from the utilities layer. No .b-solid: border-style
+   does not inherit, so the universal rule already covers each element on its own and
+   a dashed parent cannot leak into children. No .b-none: width already defaults to 0 */
+.b-dashed { border-style: dashed; }
+.b-dotted { border-style: dotted; }
+.b-double { border-style: double; }
+
+.r-1 { border-radius: var(--corner-1); }
+.r-2 { border-radius: var(--corner-2); }
+.r-3 { border-radius: var(--corner-3); }
+.r-4 { border-radius: var(--corner-4); }
+.r-5 { border-radius: var(--corner-5); }
+.r-6 { border-radius: var(--corner-6); }
+.r-circle { border-radius: var(--quarter-2); }
+.r-pill { border-radius: var(--inf); }
+
+/* shadow — elevation as one step; see tokens/boxes.css for why it is not split by axis */
+.sh-1 { box-shadow: var(--shadow-1); }
+.sh-2 { box-shadow: var(--shadow-2); }
+.sh-3 { box-shadow: var(--shadow-3); }
+.sh-4 { box-shadow: var(--shadow-4); }
+
+/* opacity — steps between 0 and 1 only */
+.op-1 { opacity: var(--op-1); }
+.op-2 { opacity: var(--op-2); }
+.op-3 { opacity: var(--op-3); }
