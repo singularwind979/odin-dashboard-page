@@ -27,23 +27,39 @@ npm run watch
 
 ```text
 .
-├── index.html        # Page entry point
+├── index.html            # Page entry point
+├── emmets/
+│   └── index.emmet       # Structural specification (Emmet SSOT)
 ├── styles/
-│   ├── entry.css     # Stylesheet entry point
-│   ├── tokens.css    # Design tokens
-│   ├── elements.css  # Default styles for bare HTML elements
-│   ├── fonts.css     # Font-face declarations
-│   ├── icons.css     # Icon classes
-│   └── utilities.css # Utility classes for color, typography, box, and layout
+│   ├── entry.css         # Stylesheet framework entry point
+│   ├── tokens/           # Design tokens, split by value domain
+│   │   ├── boxes.css
+│   │   ├── typos.css
+│   │   ├── colors.css
+│   │   ├── fonts.css
+│   │   ├── icons.css
+│   │   └── layouts.css
+│   ├── elements/         # Defaults for bare elements, split by role
+│   │   ├── base.css
+│   │   ├── content.css
+│   │   └── interactive.css
+│   ├── assets/           # Resource classes, split by resource
+│   │   ├── fonts.css
+│   │   └── icons.css
+│   └── utilities/        # Single-purpose classes, split by operation
+│       ├── colors.css
+│       ├── typos.css
+│       ├── boxes.css
+│       └── layouts.css
 ├── assets/
 │   ├── ui/
-│   │   ├── fonts/    # Font files
-│   │   └── icons/    # Icon files
+│   │   ├── fonts/        # Font files
+│   │   └── icons/        # Icon files
 │   └── media/
-│       ├── images/   # Image files
-│       └── videos/   # Video files
+│       ├── images/       # Image files
+│       └── videos/       # Video files
 ├── src/
-│   └── index.ts      # TypeScript entry point
+│   └── index.ts          # TypeScript entry point
 ├── dist/
 ├── tsconfig.json
 └── package.json
@@ -51,7 +67,7 @@ npm run watch
 
 ## Status
 
-Scaffolded from a hand-authored HTML/CSS/TypeScript starter. The dashboard layout and styling have not been implemented yet.
+Page layout and styling are implemented.
 
 ## License
 
