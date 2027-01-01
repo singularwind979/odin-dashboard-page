@@ -20,8 +20,19 @@ npm run build   # compile src/ into dist/
 For development, recompile on change:
 
 ```bash
-npm run watch
+npm run dev
 ```
+
+## Scripts
+
+- `npm run dev` — compile TypeScript and watch for changes
+- `npm run build` — clean `dist/` and compile TypeScript
+- `npm run clean` — remove `dist/`
+- `npm run type` — type-check without emitting
+- `npm run lint` / `npm run lint:fix` — run ESLint
+- `npm run format` / `npm run format:fix` — check or apply Prettier (TypeScript/JavaScript only)
+- `npm run check` — run type, lint, and format checks
+- `npm run fix` — apply lint and format fixes
 
 ## Project structure
 

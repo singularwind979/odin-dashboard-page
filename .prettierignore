@@ -1,0 +1,16 @@
+# Ignore artifacts:
+build
+coverage
+
+# Ignore build outputs:
+dist
+
+# Ignore dependencies and lockfiles:
+node_modules
+package-lock.json
+
+# Ignore hand-formatted markup, styles, docs, and configs:
+*.html
+*.css
+*.md
+*.json

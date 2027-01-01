@@ -28,8 +28,11 @@
   text-wrap: pretty;
 }
 
-/* tables: tabular figures align columns */
+/* tables:
+  collapsed borders join rows;
+  tabular figures align columns */
 :where(table) {
+  border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
